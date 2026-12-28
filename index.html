@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 19th Birthday!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Happy 19th Birthday<span>owmary_chris</span></h1>
+
+        <svg id="cake" viewBox="0 0 500 510">
+            <defs>
+                <linearGradient id="side"><stop offset="0" stop-color="#d9ccb3"/><stop offset=".45" stop-color="#f8edd6"/><stop offset="1" stop-color="#e3d4b8"/></linearGradient>
+                <linearGradient id="gold"><stop offset="0" stop-color="#a87b25"/><stop offset=".5" stop-color="#f3d98a"/><stop offset="1" stop-color="#b8872c"/></linearGradient>
+                <radialGradient id="pearl" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5d3d6"/></radialGradient>
+                <radialGradient id="fire" cy=".7"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff9a45"/></radialGradient>
+                <clipPath id="shape"><path d="M80 240A170 115 0 0 1 420 240V340A170 115 0 0 1 80 340Z"/></clipPath>
+                <path id="flame" d="M0-20C9-7 11 2 7 8Q0 15-7 8C-11 2-9-7 0-20Z"/>
+            </defs>
+
+            <ellipse cx="250" cy="362" rx="215" ry="140" fill="#fbfaf8" stroke="#ddd8d0"/>
+            <path d="M80 240V340A170 115 0 0 0 420 340V240Z" fill="url(#side)"/>
+            <ellipse cx="250" cy="240" rx="170" ry="115" fill="#fbf0d9" stroke="#fff8e8" stroke-width="3"/>
+
+            <g clip-path="url(#shape)" fill="none" stroke-linecap="round">
+                <path fill="#3d5a7c" d="M385 150C440 200 450 270 430 300C425 390 340 465 230 455Q180 450 150 420Q240 432 225 400Q305 405 270 372Q370 375 335 342Q405 325 372 290Q425 250 385 150Z"/>
+                <path d="M395 185Q425 235 390 275" stroke="#a9bccd" stroke-width="15"/>
+                <path d="M418 270Q390 335 280 345" stroke="#6d89a6" stroke-width="17"/>
+                <path d="M420 325Q360 420 190 420" stroke="#2c4566" stroke-width="22"/>
+                <path d="M405 385Q330 455 225 442" stroke="#829cb8" stroke-width="9"/>
+                <path d="M340 395Q270 422 160 398" stroke="#9db3c8" stroke-width="11"/>
+                <path d="M412 235Q395 290 320 322" stroke="#dce5ea" stroke-width="5"/>
+            </g>
+            <g id="speckles" fill="#fff"></g>
+            <g fill="url(#pearl)">
+                <circle cx="385" cy="182" r="6"/><circle cx="398" cy="292" r="6"/><circle cx="345" cy="362" r="5"/>
+                <circle cx="388" cy="382" r="8"/><circle cx="262" cy="420" r="6"/><circle cx="118" cy="215" r="4"/>
+            </g>
+            <g fill="#fff" font-size="22">
+                <text x="395" y="245">♥</text><text x="362" y="335">♥</text><text x="100" y="262">♥</text><text x="215" y="410">♥</text>
+            </g>
+
+            <g fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round">
+                <path d="M185 188q-14-21 0-42t0-42t0-42"/><path d="M315 188q-14-21 0-42t0-42t0-42"/>
+            </g>
+            <text x="250" y="186" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="58" fill="url(#gold)" stroke="#9a6f1f">19<tspan font-size="22" dy="-24">th</tspan></text>
+            <path d="M185 62v-9M315 62v-9M238 144v-10" stroke="#5a4630" stroke-width="2"/>
+            <g fill="url(#fire)">
+                <g transform="translate(185 43)"><use href="#flame" class="flame"/></g>
+                <g transform="translate(315 43)"><use href="#flame" class="flame"/></g>
+                <g transform="translate(238 124)"><use href="#flame" class="flame"/></g>
+            </g>
+            <g font-family="Dancing Script" font-weight="700" fill="#2b2a2e" text-anchor="middle">
+                <text x="240" y="240" font-size="25">Happy 19th Birthday</text>
+                <text x="240" y="280" font-size="30">owmary_chris ♡</text>
+            </g>
+        </svg>
+
+        <p id="count">0</p>
+        <p id="message">Make a wish, then catch the button 19 times!</p>
+        <div class="button-area">
+            <button type="button" id="blowBtn">♡ Blow the candles ♡</button>
+        </div>
+    </main>
+
+    <div id="surprise" hidden>
+        <div class="card">
+            <p class="seal">🐚</p>
+            <h2>Happy 19th,<br>owmary_chris</h2>
+            <p id="letter"></p>
+            <button type="button" id="closeBtn">HAPPY BIRTHDAY MA'AM ♡</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

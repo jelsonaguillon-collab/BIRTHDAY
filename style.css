@@ -1,0 +1,163 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    overflow-x: hidden;
+    text-align: center;
+    user-select: none;
+    color: #2f4466;
+    font-family: "Quicksand", sans-serif;
+    background: radial-gradient(circle at 0 0, #8fabc9, transparent 45%), #fbf0d9;
+}
+
+body::before, body::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: -1000px;
+    width: calc(100% + 2000px);
+    z-index: -2;
+}
+body::before {
+    height: 36vh;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><path fill='%239db3c8' d='M0 130C170 40 330 40 500 130S830 220 1000 130V300H0Z'/></svg>") repeat-x 0 0 / 1000px 100%;
+    animation: waveRight 9s linear infinite;
+}
+body::after {
+    height: 22vh;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'><path fill='%233d5a7c' d='M0 140C170 50 330 50 500 140S830 230 1000 140V300H0Z'/></svg>") repeat-x 0 0 / 1000px 100%;
+    animation: waveLeft 7s linear infinite;
+}
+
+.beach {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("beach.jpg") 0 0 / auto 100vh;
+    animation: drift 30s linear infinite;
+}
+
+main {
+    width: min(100%, 440px);
+    padding: 6px 12px;
+}
+
+h1 { font: 700 clamp(1.5rem, 4vh, 2.4rem)/1.2 "Dancing Script", cursive; }
+h1 span { display: block; color: #3d5a7c; }
+#cake { display: block; width: min(100%, 37vh); margin: auto; }
+
+.flame {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: flicker 0.6s infinite alternate;
+    filter: drop-shadow(0 0 8px #ffc45c);
+}
+
+#count {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    font-weight: 700;
+    background:
+        radial-gradient(#fff 57%, transparent 59%),
+        conic-gradient(#e3b84f var(--p, 0%), #cdd9e4 0);
+    box-shadow: 0 0 18px #ffe39a;
+}
+
+.dots { display: flex; justify-content: center; margin: 4px 0; font-size: 0.85rem; }
+.dots span { flex: 0 0 5%; filter: grayscale(1); opacity: 0.35; transition: 0.3s; }
+.dots span.on { filter: drop-shadow(0 0 5px gold); opacity: 1; scale: 1.25; }
+
+#message {
+    width: fit-content;
+    margin: 4px auto 10px;
+    padding: 7px 18px;
+    border-radius: 24px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(120deg, #3d5a7c, #6f93b8, #3d5a7c);
+    box-shadow: 0 0 0 3px #f3d98a;
+}
+
+.button-area { height: 66px; }
+
+button {
+    padding: 14px 32px;
+    border: 3px solid #fff;
+    border-radius: 50px;
+    font: 700 1.05rem "Quicksand", sans-serif;
+    color: #fff;
+    background: linear-gradient(110deg, #3d5a7c 30%, #b9d4ee 50%, #3d5a7c 70%);
+    background-size: 250% 100%;
+    text-shadow: 0 1px 4px #14283f;
+    box-shadow: 0 6px 0 #22364f, 0 0 20px #ffe39a;
+    cursor: pointer;
+    animation: shine 2s linear infinite, glow 1s ease-in-out infinite alternate;
+}
+button.run { position: fixed; z-index: 5; transition: left 0.25s, top 0.25s; }
+
+.night {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    background: radial-gradient(circle at 50% 60%, #24497a, #050b1f 75%);
+}
+
+#surprise {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+#surprise[hidden] { display: none; }
+
+.card {
+    width: min(100%, 460px);
+    padding: 24px;
+    border: 3px double #b8872c;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #fffaf0, #fbf0d9 60%, #dce6ee);
+    box-shadow: 0 0 60px 14px rgba(255, 224, 138, 0.7);
+    animation: pop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.seal { font-size: 3rem; }
+.card h2 { font: 700 2.2rem/1.2 "Dancing Script", cursive; color: #3d5a7c; }
+#letter { min-height: 11em; margin: 14px 0; white-space: pre-line; font: 600 1.3rem/1.5 "Dancing Script", cursive; }
+
+.rain {
+    position: fixed;
+    top: -40px;
+    z-index: -1;
+    white-space: nowrap;
+    font: 700 1.2rem "Dancing Script", cursive;
+    text-shadow: 0 0 6px #fff;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+.fx {
+    position: fixed;
+    z-index: 10;
+    translate: -50% -50%;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@keyframes flicker { to { transform: scale(1.12) rotate(4deg); } }
+@keyframes fall { to { transform: translateY(115vh); } }
+@keyframes waveRight { to { transform: translateX(1000px); } }
+@keyframes waveLeft { to { transform: translateX(-1000px); } }
+@keyframes drift { to { background-position: calc(100vh * 736 / 1308) 0; } }
+@keyframes shine { to { background-position: -250% 0; } }
+@keyframes glow { to { box-shadow: 0 6px 0 #22364f, 0 0 36px 10px #ffe39a; } }
+@keyframes pop { from { transform: scale(0.3); opacity: 0; } }
